@@ -8,6 +8,7 @@ import shutil
 import re
 import subprocess
 import ctypes
+import winsound
 import threading
 import urllib.error
 import urllib.parse
@@ -834,7 +835,6 @@ FATTURE_DIR          = os.environ.get("FATTURE_DIR")          or os.path.join("C
 PREVENTIVI_DIR       = os.environ.get("PREVENTIVI_DIR")       or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"PREVENTIVI_{_YEAR}")
 ORDINI_DIR           = os.environ.get("ORDINI_DIR")           or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"ORDINI_{_YEAR}")
 ORDINI_FORNITORI_DIR = os.environ.get("ORDINI_FORNITORI_DIR") or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"ORDINI_FORNITORI_{_YEAR}")
-DIRETTE_DIR          = os.environ.get("DIRETTE_DIR")          or os.path.join("C:/Users", USER, "Desktop", f"DIRETTE_{_YEAR}")
 
 # Cartelle GRENKE (consegne non-dirette) per codice documento
 _GRENKE_PATHS: dict[str, str] = {
@@ -844,16 +844,6 @@ _GRENKE_PATHS: dict[str, str] = {
     "OC":  ORDINI_DIR,
     "OF":  ORDINI_FORNITORI_DIR,
 }
-
-# Sottocartelle per tipo documento dentro DIRETTE\{cliente}\
-_DIRETTE_SUBDIR: dict[str, str] = {
-    "DDT": "DDT",
-    "FC":  "FATTURE",
-    "PC":  "PREVENTIVI",
-    "OC":  "ORDINI",
-    "OF":  "ORDINI_FORNITORI",
-}
-
 LOG_FILE = "mexal_daemon.log"
 
 
@@ -945,6 +935,7 @@ class ParsedDoc:
     piva: str = ""
     matricola: str = ""
     modello: str = ""
+    is_grenke: bool = False
 
 
 def _load_json(path: str, default):
@@ -1005,13 +996,30 @@ _NUM_AFTER_N_RE = re.compile(r"\bn\b[^0-9]*(?P<num>[0-9/]+)", re.IGNORECASE)
 _SERIES_PROG_RE = re.compile(r"\b(?P<serie>\d+)\s*/\s*(?P<prog>\d+)\b")
 # Telefono + email sulla stessa riga (formato Mexal: "Tel.0541 123 Mail info@azienda.it")
 _TEL_MAIL_RE = re.compile(
-    r"Tel\.?\s*(?P<tel>[\d][\d\s\+\-\/\.]{3,}?)\s+Mail\s*(?P<email>[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})",
+    r"Tel\.?\s*(?P<tel>\+?\d[\d\s\-\/\.]{3,}?)\s+Mail\s*(?P<email>[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})",
     re.IGNORECASE,
 )
+# Cifre separate da singoli spazi/punti/trattini: "Tel.349 11 53 690" → "349 11 53 690"
+# (il vecchio match lazy si fermava al primo spazio dopo 5 caratteri → "34911").
 _TEL_ONLY_RE = re.compile(
-    r"Tel\.?\s*(?P<tel>[\d][\d\s\+\-\/\.]{4,}?)(?:\s|$)",
+    r"Tel\.?\s*(?P<tel>\+?\d(?:[\s\-\/\.]?\d){5,14})",
     re.IGNORECASE,
 )
+
+
+def _clean_tel(raw: str) -> str:
+    """Unisce i gruppi di cifre finché il numero resta ≤ 11 cifre (senza +39):
+    Mexal a volte stampa dopo il telefono un frammento di un secondo numero
+    ("Tel.0564-23837 3336") che non va attaccato al primo."""
+    groups = re.split(r"[\s\.]+", raw.strip())
+    out = ""
+    for g in groups:
+        cand = out + g
+        national = re.sub(r"^(\+39|0039)", "", re.sub(r"[^\d+]", "", cand))
+        if out and len(re.sub(r"\D", "", national)) > 11:
+            break
+        out = cand
+    return out
 # PIVA italiana: 11 cifre, preceduta da "P.IVA", "P.I.", "Partita IVA", "C.F." ecc.
 _PIVA_RE = re.compile(
     r"(?:P\.?\s*I\.?\s*V\.?\s*A\.?|Partita\s+IVA|C\.F\.)\s*[:\.]?\s*(?:IT)?\s*(?P<piva>\d{11})",
@@ -1023,6 +1031,8 @@ _MATRICOLA_RE = re.compile(
     r"(?:Matricola|N[/.]?S[/.]?)\s*[:\.]?\s*(?P<matricola>\d+)",
     re.IGNORECASE,
 )
+# Mexal stampa la matricola nel campo note di testata: "... IBAN: SM 63 ... Note :278"
+_NOTE_MATRICOLA_RE = re.compile(r"\bNote\s*:\s*(?P<matricola>\d{2,6})\b(?![/\-.]\d)", re.IGNORECASE)
 _ARTICOLO_CODE_RE = re.compile(r"\b(FDA[-]?[0-9A-Z][0-9A-Z\-]*)\b", re.IGNORECASE)
 
 
@@ -1054,6 +1064,18 @@ def _doc_code_from_lines(lines: list[str]) -> tuple[str, str]:
         or "d d t consegna" in first5_joined_norm
         or any("ddt consegna" in n or "d d t consegna" in n for n in first_norm[:5])
     ):
+        return "DDT", "DDT"
+
+    # DDT (indicatori forti): spesso appare come D.D.T. o "documento di trasporto" nel PDF.
+    # Evitiamo falsi positivi: se troviamo "fattura" nel testo compatto non deve diventare DDT.
+    # Priorità sopra "preventivo": un DDT generato da Mexal a partire da un preventivo
+    # riporta in intestazione un riferimento ("Rif. ns. preventivo n. ... del ...") che
+    # altrimenti farebbe scattare erroneamente il ramo PC qui sotto (vedi bug salvataggio
+    # DDT-da-PC non finiva in BOLLE_DIR). Non includiamo qui il check generico su "bolla":
+    # resta più in basso, dopo BF, perché "Bolla Reso Fornitore" contiene anch'essa "bolla".
+    if "ddt" in header_compact and "fattura" not in header_compact:
+        return "DDT", "DDT"
+    if "documento di trasporto" in header_raw:
         return "DDT", "DDT"
 
     if "preventivo" in header_compact or "preventivo" in header_norm:
@@ -1088,14 +1110,10 @@ def _doc_code_from_lines(lines: list[str]) -> tuple[str, str]:
     if ("fattura" in header_compact or "fattura" in header_norm) and "ordine" not in header_norm:
         return "FC", "Fattura"
 
-    # DDT: spesso appare come D.D.T. nel PDF.
-    # Evitiamo falsi positivi: se troviamo "fattura" nel testo compatto non deve diventare DDT.
-    if "ddt" in header_compact and "fattura" not in header_compact:
-        return "DDT", "DDT"
-    if "documento di trasporto" in header_raw:
-        return "DDT", "DDT"
+    # DDT: fallback debole su "bolla" (dopo BF, che usa anch'esso questa parola).
     if "bolla" in header_norm:
         return "DDT", "DDT"
+
     return "?", "Sconosciuto"
 
 
@@ -1253,7 +1271,12 @@ def parse_mexal_pdf(pdf_path: str) -> Optional[ParsedDoc]:
                 _rec_found = True
                 continue
             # Righe successive: indirizzo o CAP/città
-            if len(_cols) >= 2:
+            _m_gr = re.match(r"^Via\s+Gaetano\s+de\s+Castillia,?\s*23\s+(?P<r>.+)$", _stripped, re.IGNORECASE)
+            if _m_gr:
+                # Indirizzo GRENKE fisso: lo togliamo (lo split sotto fallisce se
+                # l'indirizzo cliente inizia con un numero, es. "61, Corso Fratelli Cervi")
+                _right = _m_gr.group("r").strip()
+            elif len(_cols) >= 2:
                 _right = _cols[-1]
             else:
                 # Fallback indirizzo: Mexal stampa "Via X, NNN Via Y, NNN" su una riga.
@@ -1281,12 +1304,11 @@ def parse_mexal_pdf(pdf_path: str) -> Optional[ParsedDoc]:
 
     # Estrai telefono e email — cerca solo dopo la sezione destinatario per evitare
     # di catturare i contatti di Fior d'Acqua dall'intestazione.
-    # Dopo l'override GRENKE, recipient è il nome del cliente reale → is_grenke = False
-    # e il tel trovato ("Tel.NNN...") appartiene al cliente, non a GRENKE.
+    # GRENKE: il "Tel." stampato è quello dell'anagrafica GRENKE in Mexal (stesso numero
+    # su tutti i DDT GRENKE, clienti diversi) → non va attribuito al cliente reale.
     dest_tel = dest_email = ""
-    is_grenke = "grenke" in recipient.lower()
     tel_search_lines = lines[dest_idx:] if dest_idx is not None else lines
-    if not is_grenke:
+    if not _is_grenke:
         for ln in tel_search_lines:
             m_tm = _TEL_MAIL_RE.search(ln)
             if m_tm:
@@ -1295,7 +1317,7 @@ def parse_mexal_pdf(pdf_path: str) -> Optional[ParsedDoc]:
                 break
             m_t = _TEL_ONLY_RE.search(ln)
             if m_t and not dest_tel:
-                dest_tel = re.sub(r"[\s\.]", "", m_t.group("tel")).strip()
+                dest_tel = _clean_tel(m_t.group("tel"))
 
     # Estrai PIVA del destinatario: cerca prima nella sezione destinatario,
     # poi su tutto il testo. La PIVA del mittente (FDA) compare nell'intestazione
@@ -1310,17 +1332,36 @@ def parse_mexal_pdf(pdf_path: str) -> Optional[ParsedDoc]:
                 piva = m_piva.group("piva")
                 break
 
-    # Estrai matricola — cerca "Matricola:" o "N/S:" in tutto il testo
+    # Estrai matricola e modello — su tutte le pagine (può essere a pagina 2+ nelle fatture)
+    try:
+        _reader_all = PdfReader(pdf_path)
+        _all_text = " ".join(p.extract_text() or "" for p in _reader_all.pages)
+        _all_lines = [re.sub(r"\s+", " ", ln.strip()) for ln in _all_text.splitlines() if ln.strip()]
+    except Exception:
+        _all_lines = lines
+
     matricola = ""
-    for ln in lines:
+    for ln in _all_lines:
         m_mat = _MATRICOLA_RE.search(ln)
         if m_mat:
             matricola = m_mat.group("matricola").strip()
+            _log(f"Parse: matricola trovata='{matricola}' dalla riga: {ln[:80]}")
             break
+    if not matricola:
+        for ln in _all_lines:
+            m_mat = _NOTE_MATRICOLA_RE.search(ln)
+            if m_mat:
+                matricola = m_mat.group("matricola").strip()
+                _log(f"Parse: matricola da Note='{matricola}' dalla riga: {ln[:80]}")
+                break
+    if not matricola:
+        # Log delle righe che contengono parole chiave per diagnostica
+        kw_lines = [ln for ln in _all_lines if any(k in ln.upper() for k in ("MATRICOLA", "N/S", "SN", "SERIE", "MAT"))]
+        if kw_lines:
+            _log(f"Parse: matricola NON trovata ma righe con keyword: {kw_lines[:5]}")
 
-    # Estrai modello — trova il primo codice FDA nel testo e risale alla descrizione
     modello = ""
-    for ln in lines:
+    for ln in _all_lines:
         m_cod = _ARTICOLO_CODE_RE.search(ln)
         if m_cod:
             cod = m_cod.group(1).upper()
@@ -1346,6 +1387,7 @@ def parse_mexal_pdf(pdf_path: str) -> Optional[ParsedDoc]:
         piva=piva,
         matricola=matricola,
         modello=modello,
+        is_grenke=_is_grenke,
     )
 
 
@@ -1527,11 +1569,11 @@ class MexalDaemonApp:
                 first_gdrive_queued = False
                 for doc in new_docs:
                     doc_id = self._doc_id(doc)
+                    is_esp = doc.doc_code == "DDT" and _is_espositore_ddt(doc.source_path)
                     dest = self._do_save(doc, doc_id)
                     if dest is not None:
                         if doc is new_docs[0]:
                             first_dest = dest
-                        is_esp = doc.doc_code == "DDT" and _is_espositore_ddt(doc.source_path)
                         _tg_notify(doc, doc_id, is_esp)
                         if SUPABASE_URL and SUPABASE_KEY:
                             threading.Thread(
@@ -1604,11 +1646,27 @@ class MexalDaemonApp:
             _log(f"Scan: found_pdfs={len(pdfs)} (showing up to 20)")
 
         parsed: list[ParsedDoc] = []
+        _seen_updated = False
         for path, mtime in pdfs[:20]:
             seen_map = self.seen.setdefault("seen", {})
-            last_mtime = seen_map.get(path)
-            if last_mtime is not None and mtime <= float(last_mtime):
-                continue
+            entry = seen_map.get(path)
+
+            # Determina se il file è già stato processato.
+            # Supporta sia il vecchio formato (float mtime) che il nuovo (dict mtime+size).
+            # Un file con lo stesso mtime ma size diverso viene riprocessato: Mexal può
+            # sovrascrivere lo stesso path (es. DDT da PC) con uguale timestamp ma contenuto diverso.
+            if entry is not None:
+                if isinstance(entry, (int, float)):
+                    last_mtime_seen, last_size_seen = float(entry), None
+                else:
+                    last_mtime_seen = float(entry.get("mtime", 0))
+                    last_size_seen = entry.get("size")
+                if mtime <= last_mtime_seen:
+                    if last_size_seen is None:
+                        continue
+                    cur_size = _safe_get_size(path)
+                    if cur_size == last_size_seen:
+                        continue
 
             # File nuovo o modificato — logga subito a ogni tick (non solo ogni 10)
             _log(f"Scan: nuovo/modificato: {os.path.basename(path)} folder={os.path.basename(os.path.dirname(path))} mtime={mtime:.1f}")
@@ -1631,14 +1689,64 @@ class MexalDaemonApp:
                 _log(f"Scan: parse_failed: {path}")
                 continue
 
+            if doc.doc_code == "?":
+                _log(f"Scan: tipo non riconosciuto, ignorato: {os.path.basename(path)}")
+                seen_map[path] = {"mtime": mtime, "size": size}
+                _seen_updated = True
+                continue
+
             parsed.append(doc)
-            seen_map[path] = mtime
+            seen_map[path] = {"mtime": mtime, "size": size}
+            _seen_updated = True
 
         if parsed:
             _log(f"Scan: new_docs={len(parsed)} first={os.path.basename(parsed[0].source_path)} type={parsed[0].doc_type}")
+        if _seen_updated:
             _save_json(SEEN_FILE, self.seen)
 
         return parsed
+
+    def _bring_to_front(self, win: tk.Toplevel) -> None:
+        """Porta la finestra in primo piano bypassando il focus-steal prevention di Windows."""
+        win.deiconify()
+        win.lift()
+        win.attributes("-topmost", True)
+        try:
+            winsound.MessageBeep(winsound.MB_ICONEXCLAMATION)
+        except Exception:
+            win.bell()
+        try:
+            hwnd = win.winfo_id()
+            fg_hwnd = ctypes.windll.user32.GetForegroundWindow()
+            fg_tid  = ctypes.windll.user32.GetWindowThreadProcessId(fg_hwnd, None)
+            cur_tid = ctypes.windll.kernel32.GetCurrentThreadId()
+            if fg_tid and fg_tid != cur_tid:
+                ctypes.windll.user32.AttachThreadInput(fg_tid, cur_tid, True)
+                ctypes.windll.user32.BringWindowToTop(hwnd)
+                ctypes.windll.user32.SetForegroundWindow(hwnd)
+                ctypes.windll.user32.AttachThreadInput(fg_tid, cur_tid, False)
+            else:
+                ctypes.windll.user32.SetForegroundWindow(hwnd)
+
+            class _FLASHWINFO(ctypes.Structure):
+                _fields_ = [
+                    ("cbSize",    ctypes.c_uint),
+                    ("hwnd",      ctypes.c_size_t),
+                    ("dwFlags",   ctypes.c_uint),
+                    ("uCount",    ctypes.c_uint),
+                    ("dwTimeout", ctypes.c_uint),
+                ]
+            fi = _FLASHWINFO(
+                cbSize=ctypes.sizeof(_FLASHWINFO),
+                hwnd=hwnd,
+                dwFlags=15,   # FLASHW_ALL | FLASHW_TIMERNOFG — lampeggia finché non ottiene focus
+                uCount=0,
+                dwTimeout=0,
+            )
+            ctypes.windll.user32.FlashWindowEx(ctypes.byref(fi))
+        except Exception:
+            pass
+        win.focus_force()
 
     def _show_overlay(self, doc: ParsedDoc, dest_path: Optional[str] = None, gdrive_queued: bool = False) -> None:
         if self.overlay and self.overlay.winfo_exists():
@@ -1747,6 +1855,7 @@ class MexalDaemonApp:
         y = int((win.winfo_screenheight() - h) / 2)
         win.geometry(f"{w}x{h}+{x}+{y}")
         win.protocol("WM_DELETE_WINDOW", self._overlay_no)
+        self._bring_to_front(win)
 
     def _overlay_no(self):
         if self.overlay and self.overlay.winfo_exists():
@@ -1763,9 +1872,8 @@ class MexalDaemonApp:
         if dest_path is None:
             return
         if doc.doc_code == "DDT":
-            is_esp = _is_espositore_ddt(doc.source_path)
             is_vettore = _is_trasporto_vettore(doc.source_path)
-            self._dialog_ddt_azione(doc, doc_id, is_esp, is_vettore)
+            self._dialog_ddt_azione(doc, doc_id, is_vettore)
         else:
             self._dialog_non_ddt(doc, doc_id, dest_path)
 
@@ -1840,23 +1948,34 @@ class MexalDaemonApp:
         footer = ttk.Frame(dlg, padding=(20, 4, 20, 4))
         footer.grid(row=2, column=0, sticky="ew")
         footer.columnconfigure(0, weight=1)
-        footer.columnconfigure(1, weight=1)
-        ttk.Button(
-            footer,
-            text="Chiudi",
-            bootstyle="secondary-outline",
-            command=dlg.destroy,
-            width=14,
-        ).grid(row=0, column=0, sticky="ew", padx=(0, 8))
-        ttk.Button(
-            footer,
-            text="📧  Invia Email",
-            bootstyle="info-outline",
-            command=do_email,
-            width=16,
-        ).grid(row=0, column=1, sticky="ew")
 
-        # Pulsante Procedura CE — solo per Fatture con matricola rilevata
+        if doc.doc_code == "OF":
+            ttk.Button(
+                footer,
+                text="Chiudi",
+                bootstyle="secondary-outline",
+                command=dlg.destroy,
+                width=14,
+            ).grid(row=0, column=0, sticky="ew")
+        else:
+            footer.columnconfigure(1, weight=1)
+            ttk.Button(
+                footer,
+                text="Chiudi",
+                bootstyle="secondary-outline",
+                command=dlg.destroy,
+                width=14,
+            ).grid(row=0, column=0, sticky="ew", padx=(0, 8))
+            ttk.Button(
+                footer,
+                text="📧  Invia Email",
+                bootstyle="info-outline",
+                command=do_email,
+                width=16,
+            ).grid(row=0, column=1, sticky="ew")
+
+        # Pulsante Procedura CE — Fatture con matricola rilevata (anche GRENKE:
+        # Genera Documenti riceve _is_grenke nel prefill e copia nella pratica)
         if doc.doc_code == "FC" and doc.matricola:
             def do_procedura_ce() -> None:
                 dlg.destroy()
@@ -1878,25 +1997,15 @@ class MexalDaemonApp:
         x = int((dlg.winfo_screenwidth() - w) / 2)
         y = int((dlg.winfo_screenheight() - h) / 2)
         dlg.geometry(f"{w}x{h}+{x}+{y}")
+        self._bring_to_front(dlg)
 
     def _doc_id(self, doc: ParsedDoc) -> str:
         base = os.path.basename(doc.source_path)
         return f"{base}|{int(doc.created_at)}"
 
-    def _dirette_client_folder(self, doc: ParsedDoc) -> str:
-        """Restituisce il percorso DIRETTE_{year}\{cliente}\{tipo} per vendite dirette."""
-        client_name = re.sub(r'[\\/:*?"<>|]', "-", doc.recipient).strip() or "SCONOSCIUTO"
-        subdir = _DIRETTE_SUBDIR.get(doc.doc_code, "ALTRI")
-        return os.path.join(DIRETTE_DIR, client_name, subdir)
-
     def _preferred_save_dir(self, doc: ParsedDoc) -> str:
-        is_grenke = "grenke" in doc.recipient.lower()
-        if not is_grenke:
-            chosen = self._dirette_client_folder(doc)
-            _log(f"SaveDir DIRETTE: recipient={doc.recipient[:40]} code={doc.doc_code} → {chosen}")
-            return chosen
         chosen = _GRENKE_PATHS.get(doc.doc_code) or os.path.join(_BASE_PATH_DEFAULT, "DOCUMENTI")
-        _log(f"SaveDir GRENKE: doc_code={doc.doc_code} → {chosen}")
+        _log(f"SaveDir flat: doc_code={doc.doc_code} → {chosen}")
         return chosen
 
     def _get_doc_state(self, doc_id: str) -> dict:
@@ -2134,24 +2243,60 @@ class MexalDaemonApp:
         if st.get("saved"):
             return st.get("dest_path", "")
 
-        save_dir = self._preferred_save_dir(doc)
-        os.makedirs(save_dir, exist_ok=True)
+        numero       = (doc.doc_number or "").strip()
+        intestatario = (doc.recipient  or "").strip()
+        data_doc     = (doc.doc_date   or "").strip()
 
-        numero = (doc.doc_number or "").strip()
-        intestatario = (doc.recipient or "").strip()
-        data_doc = (doc.doc_date or "").strip()
+        # Anno dal documento (fallback a anno corrente)
+        doc_year = str(_YEAR)
+        if doc.doc_date:
+            try:
+                doc_year = doc.doc_date.strip().split("/")[2]
+            except Exception:
+                pass
 
-        if doc.doc_code == "DDT":
-            parts = [numero, intestatario, data_doc]
-        elif doc.doc_code in {"PC", "FC"}:
-            parts = [numero, intestatario]
+        _dossier_dir: Optional[str] = None
+
+        _extra_dirs: list[str] = []
+        desktop = os.path.join("C:/Users", USER, "Desktop")
+
+        if doc.doc_code in {"PC", "OC", "OF", "DDT", "FC"}:
+            safe_name = re.sub(r'[\\/:*?"<>|]', "-", intestatario).strip() or "SCONOSCIUTO"
+            safe_name = re.sub(r"\s+", " ", safe_name).strip()
+            safe_num  = re.sub(r'[\\/:*?"<>|]', "-", numero).strip() or "0"
+            if doc.doc_code == "PC":
+                filename     = re.sub(r"\s+", " ", f"PC_{safe_num}_{safe_name}").strip() + ".pdf"
+                save_dir     = os.environ.get("PREVENTIVI_DIR") or os.path.join(desktop, doc_year, f"PREVENTIVI_{doc_year}")
+                _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
+            elif doc.doc_code == "OC":
+                filename     = re.sub(r"\s+", " ", f"OC_{safe_num}_{safe_name}").strip() + ".pdf"
+                save_dir     = os.environ.get("ORDINI_DIR") or os.path.join(desktop, doc_year, f"ORDINI_CLIENTI_{doc_year}")
+                _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
+            elif doc.doc_code == "OF":
+                filename     = re.sub(r"\s+", " ", f"OF_{safe_num}_{safe_name}").strip() + ".pdf"
+                save_dir     = os.environ.get("ORDINI_FORNITORI_DIR") or os.path.join(desktop, doc_year, f"ORDINI_A_FORNITORI_{doc_year}")
+                _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER FORNITORI", safe_name)
+            elif doc.doc_code == "FC":
+                filename     = re.sub(r"\s+", " ", f"FT_{safe_num}_{safe_name}").strip() + ".pdf"
+                save_dir     = os.environ.get("FATTURE_DIR") or os.path.join(desktop, doc_year, f"FATTURE_{doc_year}")
+                _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
+                if doc.is_grenke:
+                    _extra_dirs.append(os.path.join(desktop, f"GRENKE_{doc_year}", "PRATICHE IN CORSO", safe_name))
+            else:  # DDT → BC
+                filename     = re.sub(r"\s+", " ", f"BC_{safe_num}_{safe_name}").strip() + ".pdf"
+                save_dir     = os.environ.get("BOLLE_DIR") or os.path.join(desktop, doc_year, f"BOLLE_{doc_year}")
+                _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
+                if doc.is_grenke:
+                    _extra_dirs.append(os.path.join(desktop, f"GRENKE_{doc_year}", "PRATICHE IN CORSO", safe_name))
         else:
             tipo = (doc.doc_code or "?").strip()
             parts = [tipo, numero, intestatario, data_doc]
+            parts    = [p for p in parts if p] or ["Documento"]
+            filename = re.sub(r"[\\/:*?\"<>|]", "-", " ".join(parts)) + ".pdf"
+            filename = re.sub(r"\s+", " ", filename)
+            save_dir = self._preferred_save_dir(doc)
 
-        parts = [p for p in parts if p] or ["Documento"]
-        filename = re.sub(r"[\\/:*?\"<>|]", "-", " ".join(parts)) + ".pdf"
-        filename = re.sub(r"\s+", " ", filename)
+        os.makedirs(save_dir, exist_ok=True)
         dest_path = os.path.join(save_dir, filename)
 
         try:
@@ -2162,6 +2307,22 @@ class MexalDaemonApp:
         except Exception as e:
             messagebox.showerror("Errore", f"Errore durante il salvataggio:\n{e}")
             return None
+
+        for _extra_dir in _extra_dirs:
+            try:
+                os.makedirs(_extra_dir, exist_ok=True)
+                shutil.copy2(dest_path, os.path.join(_extra_dir, filename))
+                _log(f"Copia extra: {os.path.join(_extra_dir, filename)}")
+            except Exception as e:
+                _log(f"Warning copia extra {_extra_dir}: {e}")
+
+        if _dossier_dir is not None:
+            try:
+                os.makedirs(_dossier_dir, exist_ok=True)
+                shutil.copy2(dest_path, os.path.join(_dossier_dir, filename))
+                _log(f"Copia DOSSIER: {os.path.join(_dossier_dir, filename)}")
+            except Exception as e:
+                _log(f"Warning copia DOSSIER: {e}")
 
         st["saved"] = True
         st["dest_path"] = dest_path
@@ -2218,20 +2379,14 @@ class MexalDaemonApp:
         except Exception as exc:
             messagebox.showerror("Errore email", str(exc))
 
-    def _dialog_ddt_azione(self, doc: "ParsedDoc", doc_id: str, is_espositore: bool, is_vettore: bool) -> None:
-        """Dialog DDT post-salvataggio.
-        Caso 3 (espositore + consegna diretta) → _dialog_espositore_diretto.
-        Casi 1+2 unificati: stampa/email accessibili prima di creare la spedizione.
-        Procedura Documentale non disponibile dai DDT — solo dalle Fatture.
+    def _dialog_ddt_azione(self, doc: "ParsedDoc", doc_id: str, is_vettore: bool) -> None:
+        """Dialog DDT post-salvataggio — unificato per tutti i DDT (GRENKE, espositore, altri).
+        Stampa / Email + N° copie. Al Chiudi: se trasporto a vettore chiede spedizione.
         """
-        if is_espositore and not is_vettore:
-            self._dialog_espositore_diretto(doc, doc_id)
-            return
-
         spedizioni_url = os.environ.get("SPEDIZIONI_API_URL", "http://localhost:8000")
 
         dlg = tk.Toplevel(self.root)
-        dlg.title("DDT salvato — Prossimo passo")
+        dlg.title("DDT salvato — Stampa / Email")
         dlg.attributes("-topmost", True)
         dlg.resizable(False, False)
 
@@ -2258,43 +2413,29 @@ class MexalDaemonApp:
                 bootstyle="secondary",
             ).grid(row=1, column=0, sticky="w", pady=(2, 0))
 
-        addr_parts = [p for p in [doc.dest_cap, doc.dest_citta, doc.dest_provincia] if p]
-        if addr_parts:
-            ttk.Label(
-                body,
-                text=f"{doc.dest_cap} {doc.dest_citta} ({doc.dest_provincia})",
-                font=("Segoe UI", 9),
-                bootstyle="secondary",
-            ).grid(row=2, column=0, sticky="w", pady=(2, 0))
+        ttk.Separator(body).grid(row=2, column=0, sticky="ew", pady=(12, 8))
 
-        if is_espositore:
-            ttk.Label(
-                body,
-                text="🏪  Espositore rilevato",
-                font=("Segoe UI", 9, "bold"),
-                bootstyle="warning",
-            ).grid(row=3, column=0, sticky="w", pady=(6, 0))
+        ttk.Label(
+            body, text="Quante copie stampo?", font=("Segoe UI", 10),
+        ).grid(row=3, column=0, sticky="w", pady=(0, 10))
 
-        ttk.Separator(body).grid(row=4, column=0, sticky="ew", pady=(12, 8))
+        btn_copie = ttk.Frame(body)
+        btn_copie.grid(row=4, column=0, sticky="w")
 
-        # Stampa / Email — non chiudono il dialog, permettono di agire prima della spedizione
-        def do_stampa():
-            copies = self._ask_copies()
-            if copies is None:
-                return
+        def do_stampa(n: int) -> None:
             st_doc = self._get_doc_state(doc_id)
             dest = st_doc.get("dest_path", "")
             if not dest:
                 messagebox.showerror("Errore", "Documento non ancora salvato.")
                 return
             try:
-                print_pdf(dest, copies=copies)
+                print_pdf(dest, copies=n)
                 st_doc["printed"] = True
                 _save_json(STATE_FILE, self.state)
             except Exception as exc:
                 messagebox.showerror("Errore stampa", str(exc))
 
-        def do_email():
+        def do_email() -> None:
             st_doc = self._get_doc_state(doc_id)
             dest = st_doc.get("dest_path", "")
             if not dest:
@@ -2302,42 +2443,49 @@ class MexalDaemonApp:
                 return
             self._send_email_for_doc(doc, doc_id, dest)
 
-        se_row = ttk.Frame(body)
-        se_row.grid(row=5, column=0, sticky="ew", pady=(0, 4))
-        se_row.columnconfigure(0, weight=1)
-        se_row.columnconfigure(1, weight=1)
+        for i, label in enumerate(["1 copia", "2 copie", "3 copie", "4 copie"]):
+            n = i + 1
+            ttk.Button(
+                btn_copie, text=label,
+                bootstyle="success" if i == 0 else "success-outline",
+                command=lambda n=n: do_stampa(n),
+                width=10,
+            ).grid(row=0, column=i, padx=(0, 6))
+
+        footer = ttk.Frame(dlg, padding=(20, 8, 20, 16))
+        footer.grid(row=2, column=0, sticky="ew")
+        footer.columnconfigure(0, weight=1)
+        footer.columnconfigure(1, weight=1)
+
+        def on_close() -> None:
+            dlg.destroy()
+            if is_vettore:
+                st_doc = self._get_doc_state(doc_id)
+                if not st_doc.get("spedizione_creata"):
+                    if messagebox.askyesno(
+                        "Spedizione",
+                        "Trasporto a vettore rilevato.\nVuoi creare una nuova spedizione?",
+                        parent=self.root,
+                    ):
+                        self._do_spedizione(doc, doc_id, spedizioni_url)
+
         ttk.Button(
-            se_row, text="🖨️  Stampa",
-            bootstyle="secondary-outline", command=do_stampa, width=18,
-        ).grid(row=0, column=0, sticky="ew", padx=(0, 6))
+            footer, text="Chiudi",
+            bootstyle="secondary-outline", command=on_close, width=14,
+        ).grid(row=0, column=0, sticky="ew", padx=(0, 8))
         ttk.Button(
-            se_row, text="📧  Invia Email",
-            bootstyle="info-outline", command=do_email, width=18,
+            footer, text="📧  Invia Email",
+            bootstyle="info-outline", command=do_email, width=16,
         ).grid(row=0, column=1, sticky="ew")
 
-        # Nuova Spedizione — azione principale, chiude il dialog
-        sped_frame = ttk.Frame(dlg, padding=(20, 8, 20, 4))
-        sped_frame.grid(row=2, column=0, sticky="ew")
-        sped_frame.columnconfigure(0, weight=1)
-        ttk.Button(
-            sped_frame,
-            text="📦  Nuova Spedizione",
-            bootstyle="success",
-            command=lambda: (dlg.destroy(), self._do_spedizione(doc, doc_id, spedizioni_url)),
-        ).grid(row=0, column=0, sticky="ew")
-
-        ttk.Button(
-            dlg, text="Chiudi",
-            bootstyle="secondary-link",
-            command=dlg.destroy,
-        ).grid(row=3, column=0, pady=(0, 8))
-
+        dlg.protocol("WM_DELETE_WINDOW", on_close)
         dlg.update_idletasks()
-        w = max(dlg.winfo_reqwidth(), 400)
+        w = max(dlg.winfo_reqwidth(), 420)
         h = dlg.winfo_reqheight()
         x = int((dlg.winfo_screenwidth() - w) / 2)
         y = int((dlg.winfo_screenheight() - h) / 2)
         dlg.geometry(f"{w}x{h}+{x}+{y}")
+        self._bring_to_front(dlg)
 
     def _dialog_espositore_diretto(self, doc: "ParsedDoc", doc_id: str) -> None:
         """Espositore consegnato direttamente (non vettore): chiede stampa DDT poi avvia Procedura."""
@@ -2415,6 +2563,7 @@ class MexalDaemonApp:
         x = int((dlg.winfo_screenwidth() - w) / 2)
         y = int((dlg.winfo_screenheight() - h) / 2)
         dlg.geometry(f"{w}x{h}+{x}+{y}")
+        self._bring_to_front(dlg)
 
     def _lancia_genera_documenti(self, doc: "ParsedDoc", doc_id: str) -> None:
         """Lancia AVVIA GeneraDocumenti.bat con prefill dati dal documento."""
@@ -2436,6 +2585,7 @@ class MexalDaemonApp:
             "matricola":   doc.matricola,
             "modello":     doc.modello,
         }.items() if v}
+        prefill["_is_grenke"] = doc.is_grenke
         prefill_path = os.path.join(os.path.dirname(bat), "prefill.json")
         try:
             with open(prefill_path, "w", encoding="utf-8") as _pf:
@@ -2523,6 +2673,7 @@ class MexalDaemonApp:
             return
         spedizioni_url = os.environ.get("SPEDIZIONI_API_URL", "http://localhost:8000")
         payload: dict = {"nome": doc.recipient}
+        if doc.dest_indirizzo: payload["indirizzo"] = doc.dest_indirizzo  # NOT NULL in Spedizioni
         if doc.piva:           payload["piva"]      = doc.piva
         if doc.dest_cap:       payload["cap"]       = doc.dest_cap
         if doc.dest_citta:     payload["citta"]     = doc.dest_citta
