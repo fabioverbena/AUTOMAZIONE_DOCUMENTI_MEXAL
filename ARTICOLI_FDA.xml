@@ -1,0 +1,643 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Title>Stampa elenco su Excel predefinita</Title>
+  <Author>FABIO</Author>
+  <LastAuthor>Fabio Verbena</LastAuthor>
+  <Created>2026-06-26T13:39:50Z</Created>
+  <Company>FIOR DI VERBENA DI LEONARDO ZANOTTI</Company>
+  <Version>16.00</Version>
+ </DocumentProperties>
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <AllowPNG/>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>7545</WindowHeight>
+  <WindowWidth>21360</WindowWidth>
+  <WindowTopX>32767</WindowTopX>
+  <WindowTopY>32767</WindowTopY>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial"/>
+   <NumberFormat/>
+  </Style>
+  <Style ss:ID="s62">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" ss:Color="#000000" ss:Bold="1"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s63">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" ss:Color="#000000"/>
+   <NumberFormat ss:Format="@"/>
+  </Style>
+  <Style ss:ID="s64">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Arial" ss:Color="#000000"/>
+   <NumberFormat ss:Format="0"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="-Stdated">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="115" x:FullColumns="1"
+   x:FullRows="1">
+   <Column ss:Index="2" ss:Width="378.75"/>
+   <Row>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Codice</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Descrizione</Data></Cell>
+    <Cell ss:StyleID="s62"><Data ss:Type="String">Listino</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-001</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LEONARDO VASCA SINGOLA VUOTA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1000</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-002</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LEONARDO 2 VASCHE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">5380</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0028</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">RUOTE TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0029</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">PIEDINO LIVELLATORE H60 COMPRENSIVO DI VITE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-003</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LEONARDO 3 VASCHE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">7820</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0038</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE ZEN USATO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-004</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LEONARDO 4 VASCHE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">8980</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0041</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE LEO 4 VASCHE CON PELLICOLA  USATO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0046</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GRIGLIA ESAGONALE PST COMPLETA DI TUBI PORTAFIORI</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">250</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0048</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE MODELLO LEONARDO USATO 3 VASCHE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-005</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA LEO CON PILETTA L2</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">120</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-006</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA LEO95 CON ALIMENTAZIONE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1300</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-007</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA LEO H 85</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1300</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-0070</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">PANNELLO LAMIERA ZINCATA 10/10 343X343 8 FORI</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-008</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCAH55 CON PILETTA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1300</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-009</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA H 65</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1300</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-010</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA H 75</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1300</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-011</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE TITANO USATO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-012</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA IN POLIETILENE PER TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-013</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TITANO ROVINATI SDT</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1500</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-014</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE REFIGERATO MODELLO TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">8940</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-015</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TITANO IN VISIONE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">8372</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-016</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA LEO SENZA BECCO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-017</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASC CON BECCO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-018</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GONNA  ESAGONALE ABS H 550</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-019</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GONNA  ESAGONALE ABS H 550 H 65</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-020</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GONNA  ESAGONALE ABS H 550 H 75</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-021</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GONNA  ESAGONALE ABS H 550 H 85</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-022</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GONNA  ESAGONALE ABS H 550 H 95</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-023</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GRIGLIA ESAGONALE SEMILAVORATA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-024</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">CHILLER 2 MOD LEO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1800</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-025</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">CHILLER 1 MOD TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1800</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-026</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">CHILLER 3 ZEN</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">1800</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-027</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">BOX ELMAC 4.0 COMPLETO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-029</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">BASAMENTO ESAGONALE IN LAMIERA ZINCATA LEONARDO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-030</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SINGAPORE PROTEZIONE ANTIGOCCIA 70 MM</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">25</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-031</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SINGAPORE PROTEZIONE ANTIGOCCIA 140 MM</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">35</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-032</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TERMOSTATO RC31 230 V</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">82</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-033</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO ESTRUSO RESINA 100/96</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">13</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-034</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO ESTRUSO RESINA 80/76</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-035</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SONDAPTC 5X20 1.5 MT</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">25</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-036</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">KIT FILTRO LEONARDO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-037</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">KIT FILTRO TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-038</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">KITFILTRO ZEN</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-039</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LASTRA SPUGNA AZZURRA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">50</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-040</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">DETERGENTE X MOTORE FLORANET LT 5</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">60</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-041</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">DETERGENTE X MOTORE FLORANET LT 10</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">120</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-042</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">POMPA DI CIRCOLAZIONE GRE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">115</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-043</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">POMPA DI CIRCOLAZIONE NEW JET1700L</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">88</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-044</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ELETTROPOMPA ADDESCANTE TELLARINI</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">140</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-045</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LEONARDO 5 VASCHE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">9849</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-046</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">MATERIALI PROMOZIONALI PER FIERE E MANIFESTAZIONI</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-047</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FLANGIA PORTA RACCORDO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-049</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO ACRILICO  100*200</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">5</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-050</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO ESTRUSO ACRILICO 100*300</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">8</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-051</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO ACRILICO 80*200</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">4</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-052</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO ACRILICO 80*300</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">7</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-053</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VASCA 850 CON PILETTA NO BECCO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-054</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FILTRO ESAGONALE IN SPUGNA X MOD. LEO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">12</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-055</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">RACCORDI OTTONE E PLASTICA A CORPO X MOD. LEO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-056</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">MATERIALE DI CONSUMO X MOD. LEO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-057</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ADESIVO PANNELLO ISPEZIONE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-058</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GUSCIO PROTEZIONE WATERPROOF IP44 X SPINA/PRESA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-059</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GRIGLIA H 180 PORTAFIORI  POLIETILENE MOD TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-060</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GRIGLIA H 240 PORTAFIORI  POLIETILENE MOD TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-061</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GRIGLIA H 280 PORTAFIORI  POLIETILENE MOD TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-062</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">MATERIALE DI CONSUMO PER TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-063</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">CANDELA TITANO MIS.MEDIA 24,6</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-064</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">KIT PRIGIONIERI TITANO PVC</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">120</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-065</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">PRIGIONIERO PVC PER TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">10</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-066</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">MANODOPERA SPECIALIZZATA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">40</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-067</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">INTERVENTO TECNICO INCLUSIVO MATERIALI A CORPO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-068</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">VERNICIATURA PERSONALIZZATA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">250</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-069</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">PELLICOLA ADESIVA PERSONALIZZATA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">250</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-071</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FATTURA REBATE PROMO SPRING25 - DA PAGARE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-072</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">QUARZO ROSA, AMORE E ARMONIA / ROSA ROSA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-073</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">UNACHITE, CRESCITA E GUARIGIONE EMOTIVA / ROSA ARANCIO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-074</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">AULITE BIANCA, CALMA E CONSAPEVOLEZZA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-075</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">OCCHIO DI TIGRE, FORZA E PROTEZIONE / ROSA GIALLA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-076</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">CORNIOLA, CREATIVITA’ E MOTIVAZIONE / ROSA BIANCA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-078</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">AMETISTA, PROTEZIONE E SPIRITUALITA’ / ROSA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-079</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SODALITE, SAGGEZZA ED INTUIZIONE / ROSA BLU</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-080</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">DIASPRO ROSSO, STABILTA’ E VITALITA’ / ROSA CREMA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-081</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">QUARZO IALINO, CHIAREZZA E GUARIGIONE/ ROSA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">39</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-082</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SPESE IMBALLAGGI, TRASPORTO E ISTALLAZIONE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-083</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SET COMPLETO 10 PZ. GEMME FLOREALI</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">390</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-084</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TONDINO NERO PVC DA 16</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-085</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO RIGIDO PVC 20MM</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-086</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIPPLES RIDOTTO PVC/PPL 1/2 * 3/4</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-087</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">RACCORDO DRITTO PVC/PPL A INCOLLAGGIO 3/4 * 20</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-088</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">GOMITO INCOLLAGGIO PVC/PPL FEMMINA 1/2*20</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-089</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SCHIMATURA GONNA H 0.950 CON VASCA CON BECCO E ALIMENTAZIONE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-090</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SCHIMATURA GONNA H 0.750 CON VASCA CON BECCO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-091</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SCHIUMATURA VASCA H 0.55 CON VASCA SENZA BECCO E PILETTA IN OTTE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-092</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE MODELLO LEONARDO 3 VASCHE PERSONALIZZATO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-094</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ACCONTO RICEVUTO SU PROSSIMA FORNITURA</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-095</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIDO UOVO D'OCA 10CM 330-96-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-096</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIDO UOVO DI CIGNO 15CM 331-96-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-097</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIDO DI RONDINE 10CM 333-96-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-098</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIDO DI MERLO 15CM 334-96-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">3</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-099</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIDO DI GUFO 20CM 335-72-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">5</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-100</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">SYND UOVA ASSORTIMENTO 23CM 24 PZ. EGG ASSORTMENT 363-24-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">4</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-1002</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">AMPLIAMENTO IMPIANTO REFRIGERANTE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-101</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">NIDO DI FALCO 25CM 336-48-07</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">6</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-102</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">ESPOSITORE MEODELLO ZEN USATO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-103</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">TUBO COLLEGAMENTO COIBENTATO CON RACCORDI</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">25</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-104</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">CORNICE DI TAMPONAMENTO IN ACCIAIO/ALLUMINIO PER MOD. LEONARDO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">20</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-48</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">BASAMENTO CARRELLATO IN LAMIERA ZINCATA TITANO</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA-70</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FATTURA REBATE PROMO SPRING25 - DA PAGARE</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA1LJ7119</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LASTRA COESTRUSA 30/10 780 * 2260 PMMA RAL 6019</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA1LJ7120</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LASTRA COESTRUSA 30/10 1100 * 2260 PMMA RAL6019</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDA1LJ7121</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">LASTRA COESTRUSA 65/10 845 * 780  PMMA RAL6019</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDAPANTRUC120-90</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">PANNELLO IN TRUCIOLARE 12 MM 1200*900MM</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">FDAPANTRUC160-90</Data></Cell>
+    <Cell ss:StyleID="s63"><Data ss:Type="String">PANNELLO IN TRUCIOLARE 12MM  1600*900MM</Data></Cell>
+    <Cell ss:StyleID="s64"><Data ss:Type="Number">0</Data></Cell>
+   </Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <Selected/>
+   <TopRowVisible>89</TopRowVisible>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveCol>2</ActiveCol>
+     <RangeSelection>C3</RangeSelection>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

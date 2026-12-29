@@ -5,8 +5,8 @@ SendMode Input
 SetWorkingDir %A_ScriptDir%
 
 ; Cartelle di destinazione
-BolleFolder := "C:\Users\Fabio\Desktop\AMMINISTRAZIONE_2025\BOLLE_2025"
-FattureFolder := "C:\Users\Fabio\Desktop\AMMINISTRAZIONE_2025\FATTURE_2025"
+BolleFolder := "C:\Users\Fabio\Desktop\2026\BOLLE_2026"
+FattureFolder := "C:\Users\Fabio\Desktop\2026\FATTURE_2026"
 
 ; Monitora l'apertura di Adobe Reader
 SetTimer, CheckForPDF, 2000

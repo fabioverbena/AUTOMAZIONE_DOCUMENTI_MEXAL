@@ -1,4 +1,4 @@
 @echo off
-cd /d "C:\Users\Utente\Desktop\FABIO APPLICAZIONI\MEXAL_AUTOMATION"
+cd /d "%~dp0"
 python mexal_daemon.py
 pause
