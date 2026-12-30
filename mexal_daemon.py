@@ -827,14 +827,24 @@ def _ensure_single_instance(mutex_name: str) -> None:
         _log(f"Single-instance lock failed: {e}")
 
 
+def _env_dir(name: str, anno: str) -> str:
+    """Percorso da variabile d'ambiente, con l'anno sostituito da quello del documento.
+
+    Accetta {anno}; se il percorso contiene un anno scritto a mano (es. BOLLE_2026)
+    lo aggiorna, cosi' al cambio d'anno non si continua a salvare nella cartella vecchia.
+    """
+    path = os.environ.get(name, "").strip().replace("{anno}", anno)
+    return re.sub(r"(?<!\d)20\d{2}(?!\d)", anno, path)
+
+
 USER = getpass.getuser()
 _YEAR = datetime.now().year
 _BASE_PATH_DEFAULT   = os.path.join("C:/Users", USER, "Desktop", f"AMMINISTRAZIONE_{_YEAR}")
-BOLLE_DIR            = os.environ.get("BOLLE_DIR")            or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"BOLLE_{_YEAR}")
-FATTURE_DIR          = os.environ.get("FATTURE_DIR")          or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"FATTURE_{_YEAR}")
-PREVENTIVI_DIR       = os.environ.get("PREVENTIVI_DIR")       or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"PREVENTIVI_{_YEAR}")
-ORDINI_DIR           = os.environ.get("ORDINI_DIR")           or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"ORDINI_{_YEAR}")
-ORDINI_FORNITORI_DIR = os.environ.get("ORDINI_FORNITORI_DIR") or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"ORDINI_FORNITORI_{_YEAR}")
+BOLLE_DIR            = _env_dir("BOLLE_DIR", str(_YEAR))            or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"BOLLE_{_YEAR}")
+FATTURE_DIR          = _env_dir("FATTURE_DIR", str(_YEAR))          or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"FATTURE_{_YEAR}")
+PREVENTIVI_DIR       = _env_dir("PREVENTIVI_DIR", str(_YEAR))       or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"PREVENTIVI_{_YEAR}")
+ORDINI_DIR           = _env_dir("ORDINI_DIR", str(_YEAR))           or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"ORDINI_{_YEAR}")
+ORDINI_FORNITORI_DIR = _env_dir("ORDINI_FORNITORI_DIR", str(_YEAR)) or os.path.join("C:/Users", USER, "Desktop", str(_YEAR), f"ORDINI_FORNITORI_{_YEAR}")
 
 # Cartelle GRENKE (consegne non-dirette) per codice documento
 _GRENKE_PATHS: dict[str, str] = {
@@ -2248,7 +2258,7 @@ class MexalDaemonApp:
         data_doc     = (doc.doc_date   or "").strip()
 
         # Anno dal documento (fallback a anno corrente)
-        doc_year = str(_YEAR)
+        doc_year = str(datetime.now().year)
         if doc.doc_date:
             try:
                 doc_year = doc.doc_date.strip().split("/")[2]
@@ -2266,25 +2276,25 @@ class MexalDaemonApp:
             safe_num  = re.sub(r'[\\/:*?"<>|]', "-", numero).strip() or "0"
             if doc.doc_code == "PC":
                 filename     = re.sub(r"\s+", " ", f"PC_{safe_num}_{safe_name}").strip() + ".pdf"
-                save_dir     = os.environ.get("PREVENTIVI_DIR") or os.path.join(desktop, doc_year, f"PREVENTIVI_{doc_year}")
+                save_dir     = _env_dir("PREVENTIVI_DIR", doc_year) or os.path.join(desktop, doc_year, f"PREVENTIVI_{doc_year}")
                 _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
             elif doc.doc_code == "OC":
                 filename     = re.sub(r"\s+", " ", f"OC_{safe_num}_{safe_name}").strip() + ".pdf"
-                save_dir     = os.environ.get("ORDINI_DIR") or os.path.join(desktop, doc_year, f"ORDINI_CLIENTI_{doc_year}")
+                save_dir     = _env_dir("ORDINI_DIR", doc_year) or os.path.join(desktop, doc_year, f"ORDINI_CLIENTI_{doc_year}")
                 _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
             elif doc.doc_code == "OF":
                 filename     = re.sub(r"\s+", " ", f"OF_{safe_num}_{safe_name}").strip() + ".pdf"
-                save_dir     = os.environ.get("ORDINI_FORNITORI_DIR") or os.path.join(desktop, doc_year, f"ORDINI_A_FORNITORI_{doc_year}")
+                save_dir     = _env_dir("ORDINI_FORNITORI_DIR", doc_year) or os.path.join(desktop, doc_year, f"ORDINI_A_FORNITORI_{doc_year}")
                 _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER FORNITORI", safe_name)
             elif doc.doc_code == "FC":
                 filename     = re.sub(r"\s+", " ", f"FT_{safe_num}_{safe_name}").strip() + ".pdf"
-                save_dir     = os.environ.get("FATTURE_DIR") or os.path.join(desktop, doc_year, f"FATTURE_{doc_year}")
+                save_dir     = _env_dir("FATTURE_DIR", doc_year) or os.path.join(desktop, doc_year, f"FATTURE_{doc_year}")
                 _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
                 if doc.is_grenke:
                     _extra_dirs.append(os.path.join(desktop, f"GRENKE_{doc_year}", "PRATICHE IN CORSO", safe_name))
             else:  # DDT → BC
                 filename     = re.sub(r"\s+", " ", f"BC_{safe_num}_{safe_name}").strip() + ".pdf"
-                save_dir     = os.environ.get("BOLLE_DIR") or os.path.join(desktop, doc_year, f"BOLLE_{doc_year}")
+                save_dir     = _env_dir("BOLLE_DIR", doc_year) or os.path.join(desktop, doc_year, f"BOLLE_{doc_year}")
                 _dossier_dir = os.path.join(desktop, doc_year, "DOSSIER CLIENTI", safe_name)
                 if doc.is_grenke:
                     _extra_dirs.append(os.path.join(desktop, f"GRENKE_{doc_year}", "PRATICHE IN CORSO", safe_name))
